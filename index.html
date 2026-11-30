@@ -17,9 +17,6 @@ h1{font-size:1.45rem;line-height:1.2;margin:0 0 6px}
 .sub{color:var(--mute);font-size:.92rem;margin:0}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
 .bar-in{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
-.tabs{display:flex;gap:6px}
-.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
-.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
 #search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
@@ -48,30 +45,15 @@ summary::-webkit-details-marker{display:none}
 .cols{display:block}
 @media (min-width:720px){.cols{display:grid;grid-template-columns:5fr 6fr;gap:22px}}
 .hide{display:none!important}
-/* calendar */
-.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.day h3{margin:0 0 6px;font-size:1rem}
-.day .row{display:flex;gap:8px;margin:3px 0;font-size:.93rem}
-.day .lab{flex:0 0 78px;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
-.day .prep{margin-top:8px;font-size:.86rem;color:var(--mute)}
-.tot{display:inline-block;margin-top:6px}
-table.cal{display:none;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.9rem}
-table.cal th,table.cal td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
-table.cal th{background:var(--chip);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
-@media (min-width:860px){table.cal{display:table}#days{display:none}}
 footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:.82rem}
 </style>
 </head>
 <body>
 <header>
   <h1>Vegan Cookbook</h1>
-  <p class="sub">40 recipes: South Indian, North Indian, Mexican and Italian, breakfast and lunch. Each has a balanced plate with estimated nutrition.</p>
+  <p class="sub">46 recipes: South Indian, North Indian, Mexican and Italian, breakfast and lunch. Each has a balanced plate with estimated nutrition.</p>
 </header>
 <div class="bar"><div class="bar-in">
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t-rec" aria-selected="true">Recipes</button>
-    <button class="tab" role="tab" id="t-cal" aria-selected="false">Calendar</button>
-  </div>
   <div id="filters">
     <input id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search">
     <div class="chips" id="cuisines" style="margin-top:8px"></div>
@@ -83,11 +65,6 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font
     <p class="note">Plate figures are hand estimates (about ±20%), per person. Targets: breakfast 400–520 kcal, at least 14 g protein; lunch 520–690 kcal, at least 19 g protein. Plan a vitamin B12 supplement or fortified foods, and use fortified soy milk and calcium-set tofu. Check labels for lard, egg and bone-char sugar.</p>
     <div class="count" id="count"></div>
     <div id="list"></div>
-  </section>
-  <section id="calendar" class="hide">
-    <p class="note">Thu Nov 19 to Wed Dec 2, 2026. Breakfast plus lunch averages about 1,050 kcal, 39 g protein and 26 g fiber. This plan uses the South Indian, Mexican and Italian recipes. Totals read kcal · protein · fiber.</p>
-    <div id="days"></div>
-    <table class="cal" id="caltable"><thead><tr><th>Date</th><th>Breakfast</th><th>Lunch</th><th>Total</th><th>Prep</th></tr></thead><tbody></tbody></table>
   </section>
 </main>
 <footer>Not medical advice. For exact tracking, enter the recipes in a nutrition tracker.</footer>
@@ -234,24 +211,26 @@ R("IT","L","Pizza Marinara with Arugula and White Bean Salad","Makes 2 pizzas (1
 "Dough: 3 cups (375 g) bread flour, 1 tsp instant yeast, 1¼ tsp salt, 1 cup (240 ml) warm water, 1 tbsp olive oil. Topping: 1 can (14 oz) whole peeled tomatoes (crushed by hand), 3 garlic cloves (thinly sliced), 1 tsp dried oregano, ½ tsp salt, 2 tbsp olive oil, fresh basil. Salad: 2 cans (15 oz) cannellini beans (drained), 4 cups arugula, 2 tbsp olive oil, juice of ½ lemon, salt.",
 ["Mix the dough ingredients and knead 8 minutes. Cover and let rise 1–1½ hours until doubled.","Put a baking sheet or pizza stone in the oven and heat to its maximum (about 500°F / 260°C) for 30 minutes.","Divide the dough in two and stretch each piece into a round on parchment.","Spread with the crushed tomatoes, then the garlic, oregano and salt. Drizzle with olive oil.","Slide onto the hot sheet and bake 8–10 minutes until the edges blister. Top with basil.","Toss the beans and arugula with the oil, lemon juice and salt, and serve with the pizza."]);
 
-const CAL=[
-["Thu Nov 19","Tofu a la Mexicana","Pasta e Fagioli","990 · 42 g · 29 g","Mid-morning: soak the idli dal and rice. Grind that evening and ferment overnight. Cook a double batch of sambar."],
-["Fri Nov 20","Idli with chutney and sambar","Tortilla Soup","1,015 · 43 g · 32 g","Steam the idlis. Keep the leftover batter refrigerated for Saturday. Freeze one cup of sambar per serving for Dec 1."],
-["Sat Nov 21","Masala Dosa","Mushroom and Pinto Bean Pozole","1,065 · 35 g · 28 g","Thin the leftover idli batter for the dosas. Pozole simmers about an hour; leftovers freeze well."],
-["Sun Nov 22","Polenta Porridge","Sambar plate (rice and thoran)","1,020 · 36 g · 20 g","Reheat the Thursday sambar and make the cabbage thoran."],
-["Mon Nov 23","Chilaquiles Rojos","Spaghetti Aglio e Olio with chickpeas","1,105 · 34 g · 24 g","Evening: soak the moong and rice for Tuesday, at least 6 hours."],
-["Tue Nov 24","Pesarattu with ginger chutney","Burrito Bowl","975 · 43 g · 31 g","Grind the soaked moong and rice (no fermenting). Cook double rice and chill half for Wednesday."],
-["Wed Nov 25","Farinata with greens","Lemon Rice with chickpeas","1,190 · 40 g · 27 g","Mix the farinata batter in the morning, resting 30 minutes to 4 hours. Use the chilled rice. Cook the dal for Thursday tonight."],
-["Thu Nov 26 (Thanksgiving)","Tofu Ricotta Toast","Tamarind Rice with dal and thoran","1,095 · 42 g · 20 g","Make-ahead lunch. Cook the thoran and tamarind paste on Wednesday; the rice improves after resting. Dinner is not planned here."],
-["Fri Nov 27","Sweet Potato and Black Bean Burritos","Pizza Marinara with arugula salad","1,165 · 37 g · 26 g","Start the pizza dough by 10 am (1–1½ hours to rise). Roast the sweet potato the night before."],
-["Sat Nov 28","Rava Upma with chickpeas","Jackfruit and Tofu Tinga Tacos","975 · 38 g · 30 g","Start the tinga first, since it simmers 15–20 minutes."],
-["Sun Nov 29","Chickpea Flour Frittata with toast","Rasam plate (dal and thoran)","945 · 38 g · 20 g","Cook the dal first. It feeds both the rasam and the plate."],
-["Mon Nov 30","Molletes","Mushroom and White Bean Risotto with greens","1,120 · 39 g · 22 g","Risotto needs about 20 minutes of steady stirring. Evening: assemble Tuesday's enchiladas."],
-["Tue Dec 1","Ven Pongal with sambar and chutney","Enchiladas Verdes with rice","1,080 · 41 g · 31 g","Thaw the frozen sambar and make fresh coconut chutney. Bake the pre-assembled enchiladas 15 minutes."],
-["Wed Dec 2","Avena con Canela","Panzanella with white beans","960 · 36 g · 21 g","Toast the bread the day before. The salad needs 15–20 minutes to rest."]
-];
+R("SI","B","Ragi Dosa with Peanut Chutney","Serves 4 (2 each) · 30 min, no fermenting","2 ragi dosas, 3 tbsp peanut chutney and 1 cup sambar (see South Indian Lunch).",480,18,12,
+"1 cup ragi (finger millet) flour, ½ cup rice flour, ¼ cup fine semolina, 1 onion (finely chopped), 2 green chilies, 1 inch ginger (grated), 8 curry leaves (chopped), 1 tsp cumin seeds, 1 tsp salt, about 2½ cups water, oil for the pan. Chutney: ½ cup roasted peanuts, 2 tbsp grated coconut, 1 green chili, 1 garlic clove, small marble of tamarind, salt.",
+["Whisk the flours, semolina, onion, chilies, ginger, curry leaves, cumin and salt with the water into a very thin batter. Rest 10 minutes.","Blend the chutney ingredients with ¼ cup water.","Heat a tawa. Stir the batter, then pour it in a ring from the edge inward, filling the gaps. Drizzle oil around the edge.","Cook about 3 minutes until crisp and lift off without flipping. Make 8."]);
+R("NI","L","Baingan Bharta with Masoor Dal and Roti","Serves 4 · 50 min","1 serving of bharta, ¾ cup dal, 1 roti and ½ cup steamed rice.",600,23,16,
+"Bharta: 2 large eggplants (about 1½ lb), 2 tbsp oil, 1 tsp cumin seeds, 1 onion, 3 garlic cloves, 1 inch ginger, 2 tomatoes, 1 cup peas, ½ tsp turmeric, 1 tsp coriander powder, ½ tsp garam masala, ½ tsp chili powder, 1 tsp salt, cilantro. Dal: 1 cup red lentils (masoor), 3½ cups water, ½ tsp turmeric, ¾ tsp salt, 1 tsp oil, 1 tsp cumin seeds, 2 garlic cloves (sliced). Roti: 1 cup atta, about ½ cup water, a pinch of salt.",
+["Char the whole eggplants over a flame or under the broiler for 15–20 minutes, turning, until the skin blackens and the flesh collapses. Cool, peel and mash.","Simmer the lentils with the turmeric and water for 20 minutes until soft. Add the salt and top with the cumin and garlic fried in the oil.","Fry the cumin seeds in the oil. Add the onion, garlic and ginger and cook 6 minutes. Add the tomatoes, peas and spices and cook 5 minutes.","Stir in the eggplant and cook 8 minutes. Finish with garam masala and cilantro.","Knead the atta, water and salt, rest 15 minutes, roll 4 rounds and cook about 1 minute per side."]);
+R("MX","B","Refried Bean and Tofu Tostadas","Serves 4 (2 each) · 25 min","2 tostadas with the beans, tofu and slaw.",480,22,14,
+"8 tostada shells, 1 can (15 oz) refried beans, 8 oz (225 g) firm tofu (crumbled), ½ tsp cumin, ½ tsp smoked paprika, ½ tsp salt, 1 tsp oil, 2 cups shredded cabbage, juice of 1 lime, ¼ cup cilantro, 1 avocado, salsa.",
+["Cook the tofu in the oil with the cumin, paprika and salt for 6 minutes until dry.","Warm the refried beans with a splash of water.","Toss the cabbage with the lime juice, cilantro and a pinch of salt.","Spread the beans on the tostadas and top with the tofu, slaw, avocado and salsa."]);
+R("MX","L","Sopa de Lentejas (Mexican Lentil Soup)","Serves 4 · 40 min","1 bowl with 2 warm corn tortillas and ¼ avocado.",560,25,21,
+"1 tbsp oil, 1 onion, 2 carrots, 2 celery stalks (all diced), 3 garlic cloves, 1½ cups brown or green lentils (rinsed), 1 can (14 oz) crushed tomatoes, 1 tsp cumin, 1 tsp dried oregano, 1 chipotle in adobo (minced), 6 cups vegetable broth, 2 cups chopped zucchini, 1 tsp salt, juice of 1 lime, cilantro. To serve: 8 corn tortillas, 1 avocado.",
+["Cook the onion, carrots and celery in the oil for 6 minutes. Add the garlic, cumin, oregano and chipotle for 1 minute.","Add the lentils, tomatoes and broth. Simmer 20 minutes.","Add the zucchini and salt and cook 10 minutes until the lentils are tender.","Finish with lime juice and cilantro. Serve with the tortillas and avocado."]);
+R("IT","B","Pane e Pomodoro with White Bean Spread","Serves 2 · 15 min","2 slices with the spread and tomatoes, plus 1 cup fortified soy milk.",450,20,12,
+"4 slices rustic whole-grain bread, 1 can (15 oz) cannellini beans (drained), 1 garlic clove, 2 tbsp olive oil, 1 tbsp lemon juice, ¼ tsp salt, 2 ripe tomatoes (sliced), basil, black pepper, 2 cups fortified soy milk.",
+["Mash or blend the beans with the garlic, 1 tbsp oil, lemon juice and salt until spreadable.","Toast the bread and rub with the cut side of a tomato.","Spread with the beans, top with the tomato slices and basil, and drizzle with the remaining oil and pepper.","Serve with the soy milk."]);
+R("IT","L","Minestrone with Lentils","Serves 4 · 45 min","1 large bowl with 1 slice rustic bread.",550,24,18,
+"2 tbsp olive oil, 1 onion, 2 carrots, 2 celery stalks, 3 garlic cloves, 1 can (14 oz) crushed tomatoes, 1 cup brown lentils, 6 cups vegetable broth, 2 cups chopped kale or cabbage, 1 zucchini (diced), ½ cup small pasta, 1 tsp dried Italian herbs, 1 tsp salt, parsley, 4 slices rustic bread.",
+["Cook the onion, carrots, celery and garlic in the oil for 8 minutes.","Add the tomatoes, lentils, broth and herbs. Simmer 20 minutes.","Add the kale, zucchini, pasta and salt and cook 10 minutes until the pasta is tender.","Top with parsley and serve with the bread."]);
 
-const state={cu:"all",me:"all",q:"",view:"rec"};
+const state={cu:"all",me:"all",q:""};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -286,29 +265,10 @@ function render(){
     </div>
   </details>`).join("")||'<p class="note">No recipes match. Clear the search or filters.</p>';
 }
-function buildCal(){
-  $("#days").innerHTML=CAL.map(d=>`<div class="day"><h3>${esc(d[0])}</h3>
-    <div class="row"><span class="lab">Breakfast</span><span>${esc(d[1])}</span></div>
-    <div class="row"><span class="lab">Lunch</span><span>${esc(d[2])}</span></div>
-    <span class="b tot">${esc(d[3])}</span>
-    <div class="prep">${esc(d[4])}</div></div>`).join("");
-  $("#caltable tbody").innerHTML=CAL.map(d=>"<tr>"+d.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("");
-}
-function setView(v){
-  state.view=v;
-  $("#recipes").classList.toggle("hide",v!=="rec");
-  $("#calendar").classList.toggle("hide",v!=="cal");
-  $("#filters").classList.toggle("hide",v!=="rec");
-  $("#t-rec").setAttribute("aria-selected",String(v==="rec"));
-  $("#t-cal").setAttribute("aria-selected",String(v==="cal"));
-  window.scrollTo(0,0);
-}
 chips($("#cuisines"),[["all","All cuisines"],["SI","South Indian"],["NI","North Indian"],["MX","Mexican"],["IT","Italian"]],"cu");
 chips($("#meals"),[["all","Breakfast and lunch"],["B","Breakfast"],["L","Lunch"]],"me");
 $("#search").addEventListener("input",e=>{state.q=e.target.value;render();});
-$("#t-rec").onclick=()=>setView("rec");
-$("#t-cal").onclick=()=>setView("cal");
-buildCal();render();
+render();
 </script>
 </body>
 </html>
