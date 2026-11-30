@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vegan Cookbook: South Indian, North Indian, Mexican & Italian</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2a24;--mute:#5c6a62;--line:#e4e0d6;--acc:#2f7d4f;--accbg:#e4f2e9;--chip:#efece4;
+--si:#c2410c;--ni:#a16207;--mx:#b91c1c;--it:#1d4ed8}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--card:#1d2520;--ink:#e8efe9;--mute:#9fb0a5;--line:#2c3830;--acc:#6fcf97;--accbg:#223a2c;--chip:#27312a;
+--si:#fb923c;--ni:#facc15;--mx:#f87171;--it:#7aa2ff}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font-size:1.45rem;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mute);font-size:.92rem;margin:0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar-in{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tab[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.note{background:var(--accbg);border-radius:10px;padding:10px 12px;font-size:.88rem;color:var(--ink);margin:0 0 12px}
+.count{color:var(--mute);font-size:.85rem;margin:4px 0 10px}
+#list{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){#list{grid-template-columns:1fr 1fr}}
+details.r{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;border-left:5px solid var(--cc)}
+details.r[open]{grid-column:1/-1}
+summary{list-style:none;cursor:pointer;padding:12px 14px;display:block}
+summary::-webkit-details-marker{display:none}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cc)}
+.name{font-size:1.05rem;font-weight:650;margin:2px 0 6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.b{font-size:.78rem;background:var(--chip);border-radius:6px;padding:2px 8px;color:var(--ink)}
+.body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.serves{color:var(--mute);font-size:.88rem;margin:10px 0 6px;font-style:italic}
+.plate{background:var(--accbg);border-radius:10px;padding:9px 11px;font-size:.92rem;margin:6px 0 10px}
+.body h4{margin:12px 0 4px;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.body p{margin:0}
+.body ol{margin:0;padding-left:1.25rem}
+.body li{margin:0 0 6px}
+.cols{display:block}
+@media (min-width:720px){.cols{display:grid;grid-template-columns:5fr 6fr;gap:22px}}
+.hide{display:none!important}
+/* calendar */
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.day h3{margin:0 0 6px;font-size:1rem}
+.day .row{display:flex;gap:8px;margin:3px 0;font-size:.93rem}
+.day .lab{flex:0 0 78px;color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.day .prep{margin-top:8px;font-size:.86rem;color:var(--mute)}
+.tot{display:inline-block;margin-top:6px}
+table.cal{display:none;width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.9rem}
+table.cal th,table.cal td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+table.cal th{background:var(--chip);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+@media (min-width:860px){table.cal{display:table}#days{display:none}}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 40px;color:var(--mute);font-size:.82rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Vegan Cookbook</h1>
+  <p class="sub">40 recipes: South Indian, North Indian, Mexican and Italian, breakfast and lunch. Each has a balanced plate with estimated nutrition.</p>
+</header>
+<div class="bar"><div class="bar-in">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-rec" aria-selected="true">Recipes</button>
+    <button class="tab" role="tab" id="t-cal" aria-selected="false">Calendar</button>
+  </div>
+  <div id="filters">
+    <input id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search">
+    <div class="chips" id="cuisines" style="margin-top:8px"></div>
+    <div class="chips" id="meals" style="margin-top:6px"></div>
+  </div>
+</div></div>
+<main>
+  <section id="recipes">
+    <p class="note">Plate figures are hand estimates (about ±20%), per person. Targets: breakfast 400–520 kcal, at least 14 g protein; lunch 520–690 kcal, at least 19 g protein. Plan a vitamin B12 supplement or fortified foods, and use fortified soy milk and calcium-set tofu. Check labels for lard, egg and bone-char sugar.</p>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </section>
+  <section id="calendar" class="hide">
+    <p class="note">Thu Nov 19 to Wed Dec 2, 2026. Breakfast plus lunch averages about 1,050 kcal, 39 g protein and 26 g fiber. This plan uses the South Indian, Mexican and Italian recipes. Totals read kcal · protein · fiber.</p>
+    <div id="days"></div>
+    <table class="cal" id="caltable"><thead><tr><th>Date</th><th>Breakfast</th><th>Lunch</th><th>Total</th><th>Prep</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<footer>Not medical advice. For exact tracking, enter the recipes in a nutrition tracker.</footer>
+
+<script>
+const CUI={SI:["South Indian","var(--si)"],NI:["North Indian","var(--ni)"],MX:["Mexican","var(--mx)"],IT:["Italian","var(--it)"]};
+const MEAL={B:"Breakfast",L:"Lunch"};
+const D=[];
+function R(c,m,n,sv,pl,k,p,f,ing,st){D.push({c,m,n,sv,pl,k,p,f,ing,st});}
+
+/* SOUTH INDIAN BREAKFAST */
+R("SI","B","Idli with Coconut Chutney and Sambar","Serves 6 (about 30 idlis) · 30 min active, plus soaking and fermenting","3 idlis, 3 tbsp coconut chutney and 1 cup sambar (recipe under South Indian Lunch).",430,18,11,
+"1 cup urad dal, 2 cups idli rice (parboiled), ½ tsp fenugreek seeds, 1½ tsp salt. Chutney: ¾ cup grated coconut, 3 tbsp roasted chana dal, 1–2 green chilies, 1 inch ginger, salt. Tempering: 1 tsp coconut oil, ½ tsp mustard seeds, 1 dried red chili, 6 curry leaves.",
+["Soak the dal with the fenugreek, and the rice separately, for 6–8 hours.","Grind the dal with about ¾ cup water until fluffy. Grind the rice coarse. Mix both with the salt and ferment 8–12 hours in a warm spot until doubled.","Fill oiled idli moulds and steam 12–14 minutes, until a toothpick comes out clean. Rest 5 minutes before unmoulding.","Blend the chutney ingredients with ½ cup water. Fry the tempering in the oil and pour it over.","Refrigerate leftover batter for up to 3 days. Thinned with water, it makes dosas."]);
+R("SI","B","Masala Dosa with Potato-Chickpea Filling","Serves 4 (2 medium dosas each) · 45 min active, plus fermenting","2 dosas with the filling. A cup of fortified soy milk alongside adds 7 g protein.",520,14,9,
+"Batter: 2 cups dosa rice (or idli rice), ½ cup urad dal, ¼ tsp fenugreek seeds, salt. Makes about 16 dosas, so refrigerate the extra up to 4 days, or use leftover idli batter. Filling: 3 medium potatoes (boiled), 1 can (15 oz) chickpeas (drained), 1 onion (sliced), 1 tsp mustard seeds, 1 tsp urad dal, ½ tsp turmeric, 2 green chilies, 1 inch ginger, 8 curry leaves, 2 tbsp oil, cilantro, juice of ½ lemon, salt. Extra oil for the pan.",
+["Soak, grind and ferment the batter as for idli, then thin it with water to a pouring consistency.","Heat the oil and fry the mustard seeds, urad dal, chilies, ginger and curry leaves. Add the onion and cook 5 minutes.","Stir in the turmeric, the roughly crushed potatoes, the chickpeas (lightly mashed), salt and ¼ cup water. Cook 3–4 minutes, then finish with cilantro and lemon juice.","Ladle batter onto a hot tawa and spread it thin. Drizzle ½ tsp oil around the edge and cook about 2 minutes until crisp and golden. Make 8 dosas.","Spoon the filling in the middle and fold."]);
+R("SI","B","Rava Upma with Chickpeas and Peanuts","Serves 4 · 25 min","1 serving (about 1½ cups).",430,16,10,
+"1 cup medium semolina (rava), 2 tbsp oil, 1 tsp mustard seeds, 1 tbsp chana dal, 1 tbsp urad dal, 8 cashews, ¼ cup roasted peanuts, 1 onion, 2 green chilies, 1 inch ginger, 10 curry leaves, 1 small carrot (diced), ¼ cup peas, 1 can (15 oz) chickpeas (drained), 2½ cups hot water, 1 tsp salt, juice of ½ lemon.",
+["Dry roast the rava on medium heat for 4–5 minutes until fragrant. Set aside.","Heat the oil. Add the mustard seeds, both dals and the cashews, and cook until the cashews are golden.","Add the onion, chilies, ginger and curry leaves and cook 3 minutes. Add the carrot, peas and chickpeas and cook 2 minutes.","Pour in the hot water, add the salt and bring to a boil. Lower the heat and stream in the rava, stirring constantly to avoid lumps.","Cover and cook 3 minutes on low. Finish with the lemon juice and peanuts and fluff with a fork."]);
+R("SI","B","Ven Pongal (Vegan)","Serves 4 · 35 min. Coconut oil replaces the traditional ghee.","1½ cups pongal, 1 cup sambar and 3 tbsp coconut chutney.",480,19,11,
+"½ cup raw rice, ½ cup split yellow moong dal, 4 cups water, 1½ tsp salt, 2 tbsp coconut oil, 1 tsp black peppercorns (crushed), 1 tsp cumin seeds, 1 inch ginger (minced), 10 curry leaves, 10 cashews, a pinch of asafoetida.",
+["Dry roast the moong dal for 2 minutes, then rinse it with the rice.","Cook rice, dal, water and salt in a pressure cooker for 4–5 whistles, or simmer covered about 25 minutes, until very soft. Mash lightly and loosen with hot water if thick.","Heat the coconut oil. Fry the cashews, pepper, cumin, ginger, curry leaves and asafoetida until the cashews turn golden.","Pour the tempering over the pongal and mix."]);
+R("SI","B","Pesarattu (Green Moong Dosa) with Ginger Chutney","Serves 4 (2 each) · 30 min active, plus 6 hours soaking. No fermenting.","2 pesarattu with the ginger chutney.",410,20,13,
+"1½ cups whole green moong, ¼ cup raw rice, 2 green chilies, 1 inch ginger, 1 tsp cumin seeds, salt, 1 onion (finely chopped), cilantro, oil. Chutney: 2 tbsp chopped ginger, 2 tbsp roasted chana dal, ¼ cup grated coconut, 2 green chilies, marble-sized ball of tamarind, salt.",
+["Soak the moong and rice together for 6 hours. Drain and grind with the chilies, ginger, cumin and salt into a smooth, pourable batter.","Blend the chutney ingredients with a little water until smooth.","Ladle batter onto a hot tawa and spread thin. Sprinkle with onion and cilantro, drizzle with oil and cook 2 minutes per side until crisp. Make 8.","Serve with the ginger chutney."]);
+
+/* SOUTH INDIAN LUNCH */
+R("SI","L","Sambar","Serves 4 · 45 min","1½ cups sambar, 1 cup steamed rice and a serving of cabbage thoran.",550,19,14,
+"1 cup toor dal, 4 cups water, ½ tsp turmeric, 2 cups mixed vegetables (drumstick, carrot, pumpkin, brinjal, okra), 1 small onion, 1 tomato, 1 lemon-sized ball of tamarind soaked in 1 cup warm water, 2 tbsp sambar powder, salt. Tempering: 1 tbsp oil, 1 tsp mustard seeds, 2 dried red chilies, 10 curry leaves, a pinch of asafoetida. Cilantro to finish.",
+["Cook the dal with the turmeric and 4 cups water until very soft (4–5 pressure cooker whistles, or about 40 minutes simmering). Mash.","Squeeze the tamarind to extract the pulp. Boil the vegetables, onion and tomato in the tamarind water with salt for 10–12 minutes.","Add the sambar powder, the mashed dal and 1 cup water. Simmer 8 minutes.","Fry the tempering in the oil and pour it in. Top with cilantro."]);
+R("SI","L","Tomato Rasam with Dal","Serves 4 · 40 min","1 cup rasam, 1 cup steamed rice, ¾ cup of the dal below and a serving of cabbage thoran.",535,19,13,
+"Rasam: 3 ripe tomatoes (crushed), small lime-sized ball of tamarind (½ cup extract), 1 tbsp rasam powder, 3 cups water, ¼ cup of the mashed dal, salt. Tempering: 1 tsp oil, 1 tsp mustard seeds, 1 dried red chili, 8 curry leaves, a pinch of asafoetida. Cilantro to finish. Dal: 1 cup toor dal, ½ tsp turmeric, 3 cups water, ½ tsp salt. Dal tempering: 1 tsp oil, ½ tsp cumin seeds, 2 garlic cloves (sliced), 6 curry leaves.",
+["Cook the dal with the turmeric and water until soft, 4–5 pressure cooker whistles or about 40 minutes simmering. Mash, add the salt and top with the dal tempering fried in the oil.","Boil the tomatoes, tamarind extract, rasam powder, salt and water for 8 minutes.","Stir in ¼ cup of the mashed dal and heat until frothy. Do not boil hard, which dulls the flavor.","Fry the rasam tempering in the oil, pour it in and add cilantro."]);
+R("SI","L","Lemon Rice (Chitranna) with Spiced Chickpeas","Serves 3 · 30 min, using cooked rice","1 cup lemon rice, 1 cup spiced chickpeas and a cucumber-tomato salad.",685,22,16,
+"Rice: 3 cups cooled cooked rice (about 1 cup raw), 2 tbsp sesame or sunflower oil, 1 tsp mustard seeds, 1 tbsp chana dal, 2 tbsp peanuts, 2 dried red chilies, 2 green chilies (slit), 10 curry leaves, ½ tsp turmeric, a pinch of asafoetida, salt, juice of 1–2 lemons, cilantro. Chickpeas: 2 cans (15 oz) chickpeas (drained), 1 tbsp oil, 1 tsp cumin seeds, ¼ tsp turmeric, 1 tsp salt. Salad: 1 cucumber, 2 tomatoes, ½ red onion, juice of ½ lemon, salt.",
+["Heat the rice oil. Add the mustard seeds, chana dal and peanuts and cook until golden.","Add both chilies, curry leaves, asafoetida and turmeric and cook 20 seconds.","Add the rice and salt and toss gently for 2 minutes.","Turn off the heat, add the lemon juice and cilantro and mix. Adding the lemon off the heat keeps it from turning bitter.","Warm the chickpeas in the oil with the cumin, turmeric and salt for 5 minutes. Chop the salad ingredients and dress with lemon and salt."]);
+R("SI","L","Tamarind Rice (Puliyodarai) with Dal","Serves 4 · 40 min, using cooked rice","1 serving tamarind rice, ¾ cup of the dal from the rasam recipe and a serving of cabbage thoran.",605,20,14,
+"3 cups cooled cooked rice, lemon-sized ball of tamarind (¾ cup thick extract), 3 tbsp sesame oil, 1 tsp mustard seeds, 2 tbsp peanuts, 1 tbsp chana dal, 1 tbsp urad dal, 3 dried red chilies, 12 curry leaves, ½ tsp turmeric, a pinch of asafoetida, 1 tsp jaggery, salt. Spice powder: 1 tbsp coriander seeds, 1 tbsp sesame seeds, 1 tsp fenugreek seeds, 2 dried red chilies.",
+["Dry roast the spice powder ingredients until fragrant, cool and grind to a powder.","Heat the oil. Fry the mustard seeds, peanuts, both dals, chilies and curry leaves until golden. Add the turmeric and asafoetida.","Add the tamarind extract, jaggery and salt. Simmer 8–10 minutes until thick and the oil separates.","Stir in the spice powder, then fold the paste gently through the rice. Rest 30 minutes before serving so the flavors settle."]);
+R("SI","L","Cabbage Thoran (Coconut Stir-Fry)","Serves 4 as a side · 15 min","A side, not a meal: about 100 kcal · 2 g protein · 3 g fiber per serving. It completes the sambar, rasam and tamarind rice plates.",100,2,3,
+"½ medium cabbage (about 4 cups, finely shredded), ½ cup grated coconut, 2 green chilies, 2 garlic cloves, ½ tsp cumin seeds, ¼ tsp turmeric, 1½ tbsp coconut oil, 1 tsp mustard seeds, 1 tsp urad dal, 2 dried red chilies, 1 sprig curry leaves, salt.",
+["Pulse the coconut with the green chilies, garlic, cumin and turmeric into a coarse mix.","Heat the oil. Add the mustard seeds, urad dal, red chilies and curry leaves.","Add the cabbage, salt and 2 tbsp water. Cover and cook 4–5 minutes.","Stir in the coconut mix and cook 2–3 minutes uncovered, until tender but still crisp."]);
+
+/* NORTH INDIAN BREAKFAST */
+R("NI","B","Besan Chilla with Tofu Filling and Mint Chutney","Serves 2 · 25 min","2 chillas with the tofu filling, mint chutney and a cup of masala chai made with fortified soy milk.",510,31,11,
+"Batter: 1 cup chickpea flour (besan), about ¾ cup water, ½ onion (finely chopped), 1 tomato (finely chopped), 1 green chili (minced), ½ tsp turmeric, ½ tsp ajwain or cumin seeds, ½ tsp salt, cilantro, 1 tbsp oil for the pan. Filling: 7 oz (200 g) firm tofu (crumbled), ¼ tsp turmeric, ½ tsp cumin, ½ tsp chaat masala, salt. Chutney: 1 cup packed mint and cilantro, 2 tbsp roasted chana dal, 1 green chili, juice of ½ lemon, ½ tsp salt. Chai: 1 cup soy milk, ½ cup water, 1 tsp black tea, 1 inch ginger, 2 cardamom pods, 1 tsp sugar.",
+["Whisk the besan with the water, spices, onion, tomato, chili and cilantro into a pourable batter. Rest 10 minutes.","Toss the tofu with the turmeric, cumin, chaat masala and salt and warm in a pan for 3 minutes.","Blend the chutney ingredients with a splash of water.","Ladle ⅓ cup batter onto an oiled hot pan and spread thin. Cook about 2 minutes per side. Make 4.","Fill with the tofu and fold. Simmer the chai ingredients for 5 minutes and strain."]);
+R("NI","B","Tofu Bhurji with Whole-Wheat Roti","Serves 3 · 30 min","One third of the bhurji with 2 rotis.",445,23,8,
+"Bhurji: 14 oz (400 g) firm tofu (pressed and crumbled), 2 tbsp oil, 1 tsp cumin seeds, 1 onion, 2 green chilies, 1 inch ginger, 2 tomatoes, ½ cup peas, ½ tsp turmeric, 1 tsp coriander powder, ½ tsp garam masala, ½ tsp salt, cilantro. Rotis: 1½ cups whole-wheat flour (atta), about ¾ cup water, a pinch of salt.",
+["Knead the atta, water and salt into a soft dough. Rest 15 minutes.","Heat the oil and fry the cumin seeds. Add the onion, chilies and ginger and cook 5 minutes.","Add the tomatoes, peas and spices and cook 4 minutes until soft.","Crumble in the tofu and cook 5–6 minutes until dry. Finish with garam masala and cilantro.","Roll the dough into 6 rounds of about 6 inches. Cook on a hot dry pan about 1 minute per side until spotted."]);
+R("NI","B","Aloo Paratha with Cucumber Raita","Serves 4 (2 each) · 50 min","2 parathas with 1 cup soy-yogurt raita. Use unsweetened, fortified soy yogurt.",435,17,10,
+"Dough: 2 cups whole-wheat flour (atta), about ¾ cup water, ½ tsp salt. Filling: 3 medium potatoes (boiled and mashed), 1 green chili (minced), 1 tsp cumin seeds, 1 tsp coriander powder, ½ tsp amchur (or lemon juice), ½ tsp salt, cilantro. 4 tsp oil for cooking. Raita: 4 cups unsweetened soy yogurt, ½ cucumber (grated), ½ tsp roasted cumin, salt.",
+["Knead the dough and rest 20 minutes. Mix the filling ingredients.","Divide the dough into 8 balls. Flatten each, put 2 tbsp filling in the middle, seal and roll out gently to about 6 inches.","Cook on a hot pan with ½ tsp oil per side for 2–3 minutes until golden.","Stir the raita ingredients together and serve alongside."]);
+R("NI","B","Poha with Peanuts, Peas and Tofu","Serves 3 · 25 min","1 serving.",410,18,6,
+"1½ cups thick poha (flattened rice), 2 tbsp oil, 1 tsp mustard seeds, 1 tsp cumin seeds, ¼ cup peanuts, 1 onion, 2 green chilies, 8 curry leaves, 1 cup peas, 8 oz (225 g) firm tofu (crumbled), ½ tsp turmeric, 1 tsp salt, 1 tsp sugar, juice of 1 lemon, cilantro.",
+["Rinse the poha in a colander until soft but not mushy and let it drain 5 minutes. Toss with the salt, sugar and turmeric.","Heat the oil. Fry the mustard seeds, cumin and peanuts until the peanuts are golden.","Add the onion, chilies and curry leaves and cook 4 minutes. Add the peas and tofu and cook 4 minutes.","Fold in the poha and warm through 2 minutes. Finish with the lemon juice and cilantro."]);
+R("NI","B","Vegetable Dalia with Moong Dal","Serves 2 · 30 min","1 bowl with a glass of fortified soy milk.",480,22,12,
+"¾ cup dalia (broken wheat), ¼ cup split yellow moong dal, 1 tbsp oil, 1 tsp cumin seeds, 1 inch ginger (minced), 1 small onion, 1 cup mixed vegetables (carrot, peas, beans), ½ tsp turmeric, ¾ tsp salt, 3½ cups water, cilantro. To serve: 2 cups fortified soy milk.",
+["Rinse the dalia and dal together.","Heat the oil and fry the cumin and ginger. Add the onion and vegetables and cook 3 minutes.","Add the dalia, dal, turmeric, salt and water. Pressure cook for 3 whistles, or simmer covered about 25 minutes, until soft.","Top with cilantro and serve with the soy milk."]);
+
+/* NORTH INDIAN LUNCH */
+R("NI","L","Chana Masala","Serves 4 · 40 min","1 serving, 1 cup steamed basmati rice and a serving of salad (cucumber, tomato, red onion, lemon).",650,22,18,
+"3 cans (15 oz) chickpeas (drained), 2 tbsp oil, 1 tsp cumin seeds, 2 onions (finely chopped), 4 garlic cloves, 1 inch ginger, 3 tomatoes (puréed), 2 tsp coriander powder, 1 tsp cumin powder, 1 tsp chana masala or garam masala, ½ tsp turmeric, ½ tsp chili powder, 1½ tsp salt, 1 cup water, juice of ½ lemon, cilantro.",
+["Heat the oil and fry the cumin seeds. Add the onions and cook 8 minutes until deep golden.","Add the garlic and ginger for 1 minute, then the tomatoes and all the spices. Cook 8 minutes until the oil separates.","Add the chickpeas, salt and water. Simmer 15 minutes, mashing a few chickpeas to thicken the gravy.","Finish with lemon juice and cilantro."]);
+R("NI","L","Dal Tadka","Serves 4 · 45 min","1 serving, 1 cup steamed rice, 1 roti and a serving of salad. Roti: knead 1 cup atta with about ½ cup water and a pinch of salt, rest 15 minutes, roll into 4 rounds and cook about 1 minute per side.",600,22,14,
+"¾ cup toor dal, ¼ cup split yellow moong dal, 4 cups water, ½ tsp turmeric, 1 tsp salt. Tadka: 2 tbsp oil, 1 tsp cumin seeds, 4 garlic cloves (sliced), 2 dried red chilies, 1 onion (chopped), 2 tomatoes (chopped), ½ tsp chili powder, 1 tsp coriander powder, ½ tsp garam masala, cilantro.",
+["Cook both dals with the turmeric and water until very soft (4–5 pressure cooker whistles, or about 40 minutes simmering). Whisk smooth and add the salt.","Heat the oil. Fry the cumin seeds, garlic and red chilies until the garlic turns golden.","Add the onion and cook 5 minutes, then the tomatoes and spices for 5 minutes until soft.","Pour the tadka into the dal, simmer 5 minutes and finish with garam masala and cilantro."]);
+R("NI","L","Rajma (Kidney Bean Curry)","Serves 4 · 45 min","1 serving, 1 cup steamed rice and a serving of salad.",615,24,17,
+"3 cans (15 oz) kidney beans (drained), 2 tbsp oil, 1 tsp cumin seeds, 2 onions (finely chopped), 4 garlic cloves, 1 inch ginger, 1 cup tomato purée, 1 tsp coriander powder, 1 tsp cumin powder, 1 tsp garam masala, ½ tsp turmeric, ½ tsp chili powder, 1½ tsp salt, 1½ cups water, cilantro.",
+["Heat the oil and fry the cumin seeds. Add the onions and cook 8 minutes until golden.","Add the garlic and ginger for 1 minute, then the tomato purée and spices. Cook 8 minutes until the oil separates.","Add the beans, salt and water. Simmer 20 minutes, mashing a few beans to thicken the gravy.","Finish with garam masala and cilantro."]);
+R("NI","L","Palak Tofu (Saag Tofu)","Serves 4 · 35 min","1 serving, 1 cup cooked brown rice, 1 roti and a serving of salad.",595,26,12,
+"14 oz (400 g) firm tofu (cubed), 1 lb (450 g) spinach, 2 tbsp oil, 1 tsp cumin seeds, 1 onion, 3 garlic cloves, 1 inch ginger, 1 green chili, 1 tomato, 2 tbsp cashews (soaked 15 minutes), 1 tsp coriander powder, ½ tsp garam masala, ½ tsp turmeric, 1 tsp salt, juice of ½ lemon.",
+["Blanch the spinach in boiling water for 1 minute and cool in cold water. Blend it with the soaked cashews and a splash of water into a smooth purée.","Brown the tofu cubes in 1 tbsp oil for 5 minutes. Set aside.","Heat the remaining oil and fry the cumin seeds. Add the onion, garlic, ginger and chili and cook 6 minutes. Add the tomato and spices and cook 4 minutes.","Stir in the spinach purée and salt and simmer 5 minutes. Add the tofu and lemon juice and warm through."]);
+R("NI","L","Dal Makhani (Vegan)","Serves 4 · 1½ hours, plus overnight soaking","1 serving, 1 cup steamed rice and a serving of salad.",555,21,14,
+"¾ cup whole black lentils (sabut urad), ¼ cup dried kidney beans, 4 cups water, 2 tbsp oil, 1 tsp cumin seeds, 1 onion (finely chopped), 4 garlic cloves, 1 inch ginger, 1 cup tomato purée, ¼ cup cashews (soaked 15 minutes and blended with ¼ cup water), 1 tsp chili powder, 1 tsp garam masala, 1½ tsp salt, 1 tsp kasuri methi (optional).",
+["Soak the lentils and kidney beans overnight. Drain and cook in fresh water until very soft (about 30 minutes in a pressure cooker, or 1½ hours simmering).","Heat the oil and fry the cumin seeds. Add the onion, garlic and ginger and cook 8 minutes.","Add the tomato purée and chili powder and cook 8 minutes until the oil separates.","Add the cooked lentils with their liquid and the salt. Simmer 20 minutes, mashing some of the lentils.","Stir in the cashew cream, garam masala and kasuri methi and simmer 5 minutes."]);
+
+/* MEXICAN BREAKFAST */
+R("MX","B","Tofu a la Mexicana","Serves 4 · 20 min","One quarter of the scramble, 2 corn tortillas, ½ cup black beans and ¼ avocado.",440,22,14,
+"14 oz (400 g) extra-firm tofu (pressed), 1 tbsp oil, ½ white onion (diced), 1 jalapeño or serrano (minced), 2 Roma tomatoes (diced), ½ tsp turmeric, ½ tsp cumin, ¾ tsp salt, cilantro. To serve: 8 corn tortillas, 1 can (15 oz) black beans (warmed), 1 avocado. Optional: ¼ tsp kala namak for an egg-like flavor.",
+["Heat the oil and cook the onion and chile 3 minutes.","Add the tomatoes and cook 3 minutes until softened.","Crumble in the tofu with the turmeric, cumin and salt. Cook 6–8 minutes until most of the moisture is gone.","Finish with cilantro and serve with the warm tortillas, beans and sliced avocado."]);
+R("MX","B","Chilaquiles Rojos","Serves 4 · 30 min","1 serving.",500,14,13,
+"Salsa: 4 Roma tomatoes, 2 dried guajillo chiles (seeded) or 2 serranos, ¼ onion, 2 garlic cloves, ½ cup vegetable broth, 1 tsp salt. Also: about 6 oz (170 g) plain tortilla chips, 1 can black beans (drained). Toppings: 1 avocado (sliced), red onion, cilantro, lime. Cashew crema: ½ cup soaked cashews, ¼ cup water, 1 tbsp lime juice, pinch of salt.",
+["Simmer the tomatoes, chiles, onion and garlic in water for 10 minutes. Blend with the broth and salt.","Blend the crema ingredients until smooth.","Simmer the salsa in a wide pan for 5 minutes. Fold in the chips and beans and cook 1–2 minutes, until just softened.","Top with crema, avocado, onion and cilantro, and serve at once so the chips keep some bite."]);
+R("MX","B","Sweet Potato and Black Bean Breakfast Burritos","Serves 4 · 40 min","1 burrito.",500,14,14,
+"2 medium sweet potatoes (½-inch cubes), 1 tbsp oil, 1 tsp smoked paprika, 1 tsp cumin, salt, ½ onion, 1 red bell pepper (diced), 1 can black beans (drained), 4 large flour tortillas, 1 avocado, salsa, cilantro, lime.",
+["Toss the sweet potato with the oil, paprika, cumin and salt. Roast at 425°F (220°C) for 20–25 minutes.","Sauté the onion and pepper 5 minutes. Add the beans and warm 3 minutes.","Warm the tortillas. Fill with sweet potato, the bean mix, avocado, salsa and cilantro, and squeeze over some lime.","Fold in the sides and roll. For a crisp finish, sear seam-side down 1 minute per side."]);
+R("MX","B","Molletes","Serves 2 (2 halves each) · 15 min","2 halves with ½ cup beans, pico de gallo and ¼ avocado. Optional vegan cheese adds about 50 kcal.",500,17,11,
+"2 bolillo rolls or baguette sections (halved lengthwise), 1 cup refried beans, 1 avocado (sliced), ½ cup vegan shredded melting cheese (optional). Pico de gallo: 2 tomatoes (diced), ¼ white onion, 1 jalapeño, cilantro, juice of 1 lime, salt.",
+["Toast the bread cut-side up under the broiler for 2 minutes.","Spread with the refried beans and add the cheese if using. Broil 3–4 minutes until golden.","Mix the pico de gallo ingredients and spoon over the top. Serve with the avocado."]);
+R("MX","B","Avena con Canela (Mexican Cinnamon Oatmeal)","Serves 2 · 15 min","1 bowl with ½ banana and 1 tbsp pecans. Use fortified, unsweetened soy milk.",440,17,8,
+"1 cup rolled oats, 3 cups unsweetened soy milk, 1 cinnamon stick, 2 tbsp piloncillo (or brown sugar), pinch of salt, ½ tsp vanilla. Toppings: 1 banana (sliced), 2 tbsp chopped toasted pecans.",
+["Simmer the milk with the cinnamon stick and piloncillo for 5 minutes, until the piloncillo dissolves.","Add the oats and salt. Cook 5–7 minutes, stirring, until creamy.","Remove the cinnamon stick, stir in the vanilla and top with banana and pecans."]);
+
+/* MEXICAN LUNCH */
+R("MX","L","Jackfruit and Tofu Tinga Tacos","Serves 4 (8 tacos) · 40 min","2 tacos with ¾ cup black beans.",545,22,20,
+"1 can (20 oz) young green jackfruit in brine or water (drained and rinsed), 8 oz (225 g) extra-firm tofu (crumbled), 1 tbsp oil, ½ white onion (sliced), 3 Roma tomatoes, 3 garlic cloves, 2 chipotles in adobo plus 1 tbsp of the sauce, ½ tsp dried oregano, ½ tsp cumin, ½ cup vegetable broth, salt. To serve: 8 corn tortillas, 2 cans (15 oz) black beans (warmed with ½ tsp cumin), shredded cabbage, avocado, cilantro, lime.",
+["Blend the tomatoes, garlic, chipotles, adobo sauce, oregano, cumin and broth into a smooth sauce.","Cut out the hard cores from the jackfruit and pull the rest apart into shreds.","Cook the onion in the oil for 4 minutes. Add the jackfruit and tofu and cook 3 minutes.","Pour in the sauce and simmer 15–20 minutes, until thick. Press the jackfruit with a spoon to shred it further. Season with salt.","Warm the tortillas, fill, and top with cabbage, avocado, cilantro and a squeeze of lime. Serve the beans alongside."]);
+R("MX","L","Burrito Bowl with Cilantro-Lime Rice","Serves 4 · 35 min","1 bowl.",565,23,18,
+"Rice: 1 cup long-grain white rice, 2 cups water, ½ tsp salt, juice of 1 lime, ¼ cup chopped cilantro. Beans: 2 cans black beans, 1 tsp cumin, 1 tsp garlic powder, salt. Also: 1½ cups corn (fresh or frozen), 2 tomatoes (diced), ¼ onion (diced), 1 avocado, shredded romaine, ½ cup pepitas (toasted pumpkin seeds), salsa.",
+["Cook the rice in the water and salt, covered, for about 15 minutes. Fluff and fold in the lime juice and cilantro.","Simmer the beans with the cumin, garlic powder, salt and ½ cup water for 5 minutes.","Char the corn in a dry skillet over high heat for 4–5 minutes.","Mix the tomatoes and onion with a pinch of salt for a quick pico.","Build each bowl with rice, beans, corn, pico, romaine and avocado. Scatter over the pepitas and finish with salsa."]);
+R("MX","L","Tortilla Soup","Serves 4 · 35 min","1 bowl with ½ cup cooked quinoa and 2 tbsp pepitas.",585,25,21,
+"1 tbsp oil, ½ onion (diced), 3 garlic cloves, 1 jalapeño (minced), 1 can (14 oz) fire-roasted tomatoes, 4 cups vegetable broth, 2 cans black beans, 1 cup corn, 1 tsp cumin, ½ tsp smoked paprika, salt, juice of 1 lime, cilantro. To finish: 2 cups cooked quinoa, ½ cup pepitas, 1 avocado, 3 corn tortillas cut into strips and baked with a little oil at 400°F (200°C) for 10 minutes.",
+["Cook the onion, garlic and jalapeño in the oil for 5 minutes. Add the cumin and paprika for 30 seconds.","Add the tomatoes (crushed), broth, beans and corn. Simmer 15 minutes and season with salt.","Stir in the lime juice and cilantro.","Put ½ cup quinoa in each bowl, ladle the soup over, and top with the tortilla strips, pepitas and avocado."]);
+R("MX","L","Spinach and Mushroom Enchiladas Verdes","Serves 4 (3 each) · 55 min","3 enchiladas with ½ cup cooked brown rice.",600,22,20,
+"Salsa verde: 1 lb (450 g) tomatillos (husked), 1–2 jalapeños, ¼ onion, 2 garlic cloves, ½ cup cilantro, ½ cup vegetable broth, salt. Filling: 1 tbsp oil, 8 oz (225 g) mushrooms (sliced), 2 garlic cloves, 4 cups spinach, 2 cans white beans (drained). Also: 12 corn tortillas, 1 avocado, red onion, 2 cups cooked brown rice.",
+["Broil the tomatillos, jalapeños, onion and garlic for about 8 minutes until charred in spots. Blend with the cilantro, broth and salt.","Cook the mushrooms in the oil 6 minutes. Add the garlic, spinach and beans and cook 2 minutes. Season with salt.","Dip each tortilla briefly in the salsa to soften it. Fill, roll and place seam-side down in a baking dish.","Pour the remaining salsa over the top and bake at 375°F (190°C) for 15 minutes.","Top with avocado and red onion and serve with the rice."]);
+R("MX","L","Mushroom and Pinto Bean Pozole Rojo","Serves 4 · 1 hour","1 bowl with 2 tostadas and ¼ avocado.",545,21,19,
+"3 dried guajillo chiles and 1 dried ancho (stemmed, seeded), ½ onion, 4 garlic cloves, 1 tsp cumin, 1 tsp dried oregano, 1 lb (450 g) mixed mushrooms (torn), 2 cans (15 oz) hominy (drained), 2 cans (15 oz) pinto beans (drained), 6 cups vegetable broth, 1 tbsp oil, salt. Garnish: shredded cabbage, sliced radishes, diced onion, lime, 8 tostadas, 1 avocado.",
+["Toast the chiles in a dry pan for 30 seconds per side. Soak in hot water 15 minutes, then blend with the onion, garlic, cumin and ½ cup of the soaking water. Strain.","Sear the mushrooms in the oil for about 8 minutes until well browned.","Add the chile sauce and cook 3 minutes.","Add the broth, hominy, beans, oregano and salt. Simmer 30 minutes.","Serve with the garnishes and tostadas."]);
+
+/* ITALIAN BREAKFAST */
+R("IT","B","Farinata di Ceci (Chickpea Flatbread) with Greens","Serves 2 · 25 min active, plus 30 min resting","Half the farinata with 1 cup garlicky spinach and cherry tomatoes.",505,18,11,
+"1 cup (120 g) chickpea flour, 1 cup (240 ml) water, 3 tbsp olive oil (2 for the batter, 1 for the pan), ½ tsp salt, 1 tsp chopped rosemary, black pepper. Greens: 10 oz (300 g) spinach, 12 cherry tomatoes (halved), 2 garlic cloves, 2 tsp olive oil.",
+["Whisk the flour, water, salt and 2 tbsp of the oil until smooth. Rest at least 30 minutes and skim off any foam.","Heat a 10–12 inch cast-iron skillet in a 475°F (245°C) oven.","Add 1 tbsp oil to the hot pan, pour in the batter and scatter over the rosemary.","Bake 12–15 minutes until the edges are crisp and golden.","Meanwhile, cook the garlic in the 2 tsp oil for 30 seconds, then wilt the spinach and tomatoes for 3 minutes. Cut the farinata into wedges and finish with black pepper."]);
+R("IT","B","Chickpea Flour Frittata with Zucchini","Serves 3 · 35 min","One third of the frittata, 1 slice whole-grain toast and 1 cup fortified soy milk.",410,19,7,
+"Batter: 1 cup chickpea flour, 1¼ cups water, 1 tbsp olive oil, 1 tbsp nutritional yeast, ½ tsp baking powder, ¾ tsp salt, ¼ tsp turmeric, ¼ tsp black pepper. Vegetables: 1 small zucchini (thinly sliced), 2 scallions, 1 garlic clove, 1 cup cherry tomatoes (halved), 2 tbsp chopped basil or parsley, 1 tbsp olive oil for the pan. To serve: 3 slices whole-grain bread, 3 cups fortified soy milk.",
+["Whisk the batter ingredients until smooth and rest 15 minutes.","In a 10-inch oven-safe skillet, cook the scallions, zucchini and garlic in the 1 tbsp pan oil for 5 minutes. Add the tomatoes.","Pour the batter over the vegetables. Cook on medium-low, covered, for 5 minutes until the edges set.","Transfer to a 400°F (200°C) oven for 12–15 minutes, until set and golden.","Rest 5 minutes, top with the herbs and slice. Serve with toast and a glass of soy milk."]);
+R("IT","B","Torta di Mele (Apple Olive Oil Cake)","Serves 8 · 20 min active, 45 min baking","1 slice, 1 cup fortified soy milk and about 20 g walnuts. Under the fiber target, so a weekend treat rather than part of the rotation.",510,14,4,
+"2 cups (250 g) all-purpose flour, ¾ cup (150 g) sugar plus 1 tbsp for the top, 2 tsp baking powder, ½ tsp salt, 1 tsp cinnamon, zest of 1 lemon, ¾ cup (180 ml) unsweetened almond or soy milk, ⅓ cup (80 ml) olive oil, 1 tbsp lemon juice, 1 tsp vanilla, 3 medium apples (peeled).",
+["Heat the oven to 350°F (175°C) and grease a 9-inch springform pan.","Whisk the flour, sugar, baking powder, salt, cinnamon and zest. In another bowl, whisk the milk, oil, lemon juice and vanilla.","Combine the two just until mixed. Dice two of the apples and fold them in.","Spread in the pan. Slice the last apple thinly, fan it over the top and sprinkle with the extra tablespoon of sugar.","Bake 40–45 minutes until a toothpick comes out clean. Cool 15 minutes before removing from the pan."]);
+R("IT","B","Tofu Ricotta Toast with Fruit","Serves 2 (2 slices each) · 15 min","2 slices of toast with ricotta, fruit and pistachios.",490,22,6,
+"Ricotta: 7 oz (200 g) firm tofu (drained and pressed), 1 tbsp lemon juice, 1 tbsp olive oil, 1 tbsp nutritional yeast, ¼ tsp salt. Also: 4 thick slices rustic bread, olive oil, sliced figs or berries, 1 tbsp maple syrup, crushed pistachios, mint.",
+["Mash or pulse the tofu with the lemon juice, oil, yeast and salt until creamy but still a little textured.","Brush the bread with olive oil and toast until golden.","Spread with the ricotta, top with the fruit and drizzle with maple syrup.","Finish with pistachios and mint."]);
+R("IT","B","Polenta Porridge with Berries","Serves 2 · 25 min","1 bowl. Use fortified, unsweetened soy milk.",470,17,6,
+"¾ cup (120 g) fine cornmeal (polenta), 3 cups (720 ml) unsweetened soy milk, pinch of salt, 2 tbsp maple syrup, ½ tsp vanilla, ½ tsp cinnamon. Toppings: 1 cup berries, 2 tbsp toasted almonds.",
+["Bring the milk and salt to a simmer. Pour in the polenta in a thin stream, whisking constantly.","Cook on low for 15–20 minutes, stirring often, until thick and creamy.","Stir in the maple syrup, vanilla and cinnamon.","Top with berries and almonds."]);
+
+/* ITALIAN LUNCH */
+R("IT","L","Pasta e Fagioli","Serves 4 · 45 min","1 bowl (about 2 cups), 1 slice rustic bread and a green salad with 1 tsp olive oil.",550,20,15,
+"2 tbsp olive oil, 1 onion, 1 carrot, 1 celery stalk (all finely diced), 3 garlic cloves, 2 tbsp tomato paste, 1 rosemary sprig, 2 cans (15 oz) cannellini beans (drained), 1 can (14 oz) crushed tomatoes, 4 cups vegetable broth, 1 cup (100 g) ditalini or other small pasta, salt, pepper, parsley, extra-virgin olive oil to finish. To serve: 4 slices rustic bread, mixed greens.",
+["Cook the onion, carrot and celery in the oil for 8 minutes. Add the garlic, tomato paste and rosemary and cook 1 minute.","Add the tomatoes, broth and one can of beans. Mash the second can of beans and stir it in to thicken the soup. Simmer 15 minutes.","Add the pasta and cook 8–10 minutes until al dente, adding water if the soup gets too thick.","Remove the rosemary. Finish with parsley, pepper and a drizzle of olive oil. Serve with the bread and a green salad."]);
+R("IT","L","Spaghetti Aglio e Olio with Chickpeas and Spinach","Serves 3 · 20 min","1 serving.",605,20,11,
+"8 oz (225 g) spaghetti, ¼ cup extra-virgin olive oil, 5 garlic cloves (thinly sliced), ½ tsp red pepper flakes, 1 can (15 oz) chickpeas (drained and patted dry), 4 cups baby spinach, 2 tbsp nutritional yeast, ¼ cup chopped parsley, salt.",
+["Boil the spaghetti in well-salted water for 1 minute less than the package says. Reserve 1 cup of the pasta water.","Warm the oil and garlic over low heat for 2–3 minutes until pale gold. Do not let it brown. Add the chickpeas and pepper flakes and cook 3 minutes until the chickpeas crisp slightly.","Add the pasta, the spinach and ½ cup of pasta water. Toss over medium heat for 1–2 minutes until the spinach wilts and the sauce clings, adding more water as needed.","Finish with the nutritional yeast and parsley."]);
+R("IT","L","Panzanella (Tuscan Bread Salad) with White Beans","Serves 4 · 20 min, plus 15 min resting","1 serving.",520,19,13,
+"6 cups (about 300 g) day-old rustic bread in chunks, 1½ lb (700 g) ripe tomatoes (chopped), 1 cucumber (sliced), ½ red onion (thinly sliced), 1 cup basil leaves, 2 tbsp capers, 2 cans (15 oz) cannellini beans (drained), ¼ cup olive oil, 2 tbsp red wine vinegar, 1 garlic clove (grated), salt, pepper.",
+["If the bread is fresh, toast the chunks at 400°F (200°C) for 10 minutes until dry.","Toss the tomatoes with a good pinch of salt and let them sit 10 minutes to release their juice.","Whisk the oil, vinegar, garlic, salt and pepper.","Combine everything, beans included, in a large bowl and toss. Rest 15–20 minutes so the bread soaks up the juices. Serve the same day."]);
+R("IT","L","Mushroom and White Bean Risotto","Serves 4 · 45 min","1 serving with 1 cup garlicky greens.",620,22,11,
+"1½ cups (300 g) arborio rice, 6 cups hot vegetable broth, 3 tbsp olive oil, 1 lb (450 g) mixed mushrooms (sliced), 1 shallot (minced), 3 garlic cloves, ½ cup dry white wine, 3 tbsp nutritional yeast, 1 can (15 oz) cannellini beans (drained), 1 cup frozen peas, 1 tsp fresh thyme, salt, pepper, parsley. Greens: 1 lb (450 g) spinach or chard, 3 garlic cloves, 1 tbsp olive oil.",
+["Sear the mushrooms in 2 tbsp oil, in batches, for 6–8 minutes until golden. Set aside.","In the same pot, cook the shallot in 1 tbsp oil for 3 minutes. Add the garlic for 30 seconds, then the rice for 2 minutes until the edges turn translucent.","Add the wine and stir until absorbed. Add the broth one ladle at a time, stirring, letting each addition absorb before the next. This takes 18–20 minutes.","When the rice is creamy and just tender, fold in the mushrooms, beans, peas, nutritional yeast, thyme, salt and pepper. Rest 2 minutes and top with parsley.","Cook the greens garlic in the oil for 30 seconds, then wilt the greens for 3 minutes. Season and serve alongside."]);
+R("IT","L","Pizza Marinara with Arugula and White Bean Salad","Makes 2 pizzas (10–12 inch), serves 4 · 30 min active, plus 1–1½ hours rising","Half a pizza with the salad.",665,23,12,
+"Dough: 3 cups (375 g) bread flour, 1 tsp instant yeast, 1¼ tsp salt, 1 cup (240 ml) warm water, 1 tbsp olive oil. Topping: 1 can (14 oz) whole peeled tomatoes (crushed by hand), 3 garlic cloves (thinly sliced), 1 tsp dried oregano, ½ tsp salt, 2 tbsp olive oil, fresh basil. Salad: 2 cans (15 oz) cannellini beans (drained), 4 cups arugula, 2 tbsp olive oil, juice of ½ lemon, salt.",
+["Mix the dough ingredients and knead 8 minutes. Cover and let rise 1–1½ hours until doubled.","Put a baking sheet or pizza stone in the oven and heat to its maximum (about 500°F / 260°C) for 30 minutes.","Divide the dough in two and stretch each piece into a round on parchment.","Spread with the crushed tomatoes, then the garlic, oregano and salt. Drizzle with olive oil.","Slide onto the hot sheet and bake 8–10 minutes until the edges blister. Top with basil.","Toss the beans and arugula with the oil, lemon juice and salt, and serve with the pizza."]);
+
+const CAL=[
+["Thu Nov 19","Tofu a la Mexicana","Pasta e Fagioli","990 · 42 g · 29 g","Mid-morning: soak the idli dal and rice. Grind that evening and ferment overnight. Cook a double batch of sambar."],
+["Fri Nov 20","Idli with chutney and sambar","Tortilla Soup","1,015 · 43 g · 32 g","Steam the idlis. Keep the leftover batter refrigerated for Saturday. Freeze one cup of sambar per serving for Dec 1."],
+["Sat Nov 21","Masala Dosa","Mushroom and Pinto Bean Pozole","1,065 · 35 g · 28 g","Thin the leftover idli batter for the dosas. Pozole simmers about an hour; leftovers freeze well."],
+["Sun Nov 22","Polenta Porridge","Sambar plate (rice and thoran)","1,020 · 36 g · 20 g","Reheat the Thursday sambar and make the cabbage thoran."],
+["Mon Nov 23","Chilaquiles Rojos","Spaghetti Aglio e Olio with chickpeas","1,105 · 34 g · 24 g","Evening: soak the moong and rice for Tuesday, at least 6 hours."],
+["Tue Nov 24","Pesarattu with ginger chutney","Burrito Bowl","975 · 43 g · 31 g","Grind the soaked moong and rice (no fermenting). Cook double rice and chill half for Wednesday."],
+["Wed Nov 25","Farinata with greens","Lemon Rice with chickpeas","1,190 · 40 g · 27 g","Mix the farinata batter in the morning, resting 30 minutes to 4 hours. Use the chilled rice. Cook the dal for Thursday tonight."],
+["Thu Nov 26 (Thanksgiving)","Tofu Ricotta Toast","Tamarind Rice with dal and thoran","1,095 · 42 g · 20 g","Make-ahead lunch. Cook the thoran and tamarind paste on Wednesday; the rice improves after resting. Dinner is not planned here."],
+["Fri Nov 27","Sweet Potato and Black Bean Burritos","Pizza Marinara with arugula salad","1,165 · 37 g · 26 g","Start the pizza dough by 10 am (1–1½ hours to rise). Roast the sweet potato the night before."],
+["Sat Nov 28","Rava Upma with chickpeas","Jackfruit and Tofu Tinga Tacos","975 · 38 g · 30 g","Start the tinga first, since it simmers 15–20 minutes."],
+["Sun Nov 29","Chickpea Flour Frittata with toast","Rasam plate (dal and thoran)","945 · 38 g · 20 g","Cook the dal first. It feeds both the rasam and the plate."],
+["Mon Nov 30","Molletes","Mushroom and White Bean Risotto with greens","1,120 · 39 g · 22 g","Risotto needs about 20 minutes of steady stirring. Evening: assemble Tuesday's enchiladas."],
+["Tue Dec 1","Ven Pongal with sambar and chutney","Enchiladas Verdes with rice","1,080 · 41 g · 31 g","Thaw the frozen sambar and make fresh coconut chutney. Bake the pre-assembled enchiladas 15 minutes."],
+["Wed Dec 2","Avena con Canela","Panzanella with white beans","960 · 36 g · 21 g","Toast the bread the day before. The salad needs 15–20 minutes to rest."]
+];
+
+const state={cu:"all",me:"all",q:"",view:"rec"};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function chips(el,items,key){
+  el.innerHTML="";
+  items.forEach(([v,l])=>{
+    const b=document.createElement("button");
+    b.className="chip";b.textContent=l;b.setAttribute("aria-pressed",String(state[key]===v));
+    b.onclick=()=>{state[key]=v;chips(el,items,key);render();};
+    el.appendChild(b);
+  });
+}
+function render(){
+  const q=state.q.trim().toLowerCase();
+  const rows=D.filter(r=>(state.cu==="all"||r.c===state.cu)&&(state.me==="all"||r.m===state.me)&&
+    (!q||(r.n+" "+r.ing).toLowerCase().includes(q)));
+  $("#count").textContent=rows.length+" of "+D.length+" recipes";
+  $("#list").innerHTML=rows.map(r=>`
+  <details class="r" style="--cc:${CUI[r.c][1]}">
+    <summary>
+      <div class="tag">${CUI[r.c][0]} · ${MEAL[r.m]}</div>
+      <div class="name">${esc(r.n)}</div>
+      <div class="badges"><span class="b">${r.k} kcal</span><span class="b">${r.p} g protein</span><span class="b">${r.f} g fiber</span></div>
+    </summary>
+    <div class="body">
+      <p class="serves">${esc(r.sv)}</p>
+      <div class="plate"><strong>Balanced plate:</strong> ${esc(r.pl)}</div>
+      <div class="cols">
+        <div><h4>Ingredients</h4><p>${esc(r.ing)}</p></div>
+        <div><h4>Method</h4><ol>${r.st.map(s=>"<li>"+esc(s)+"</li>").join("")}</ol></div>
+      </div>
+    </div>
+  </details>`).join("")||'<p class="note">No recipes match. Clear the search or filters.</p>';
+}
+function buildCal(){
+  $("#days").innerHTML=CAL.map(d=>`<div class="day"><h3>${esc(d[0])}</h3>
+    <div class="row"><span class="lab">Breakfast</span><span>${esc(d[1])}</span></div>
+    <div class="row"><span class="lab">Lunch</span><span>${esc(d[2])}</span></div>
+    <span class="b tot">${esc(d[3])}</span>
+    <div class="prep">${esc(d[4])}</div></div>`).join("");
+  $("#caltable tbody").innerHTML=CAL.map(d=>"<tr>"+d.map(c=>"<td>"+esc(c)+"</td>").join("")+"</tr>").join("");
+}
+function setView(v){
+  state.view=v;
+  $("#recipes").classList.toggle("hide",v!=="rec");
+  $("#calendar").classList.toggle("hide",v!=="cal");
+  $("#filters").classList.toggle("hide",v!=="rec");
+  $("#t-rec").setAttribute("aria-selected",String(v==="rec"));
+  $("#t-cal").setAttribute("aria-selected",String(v==="cal"));
+  window.scrollTo(0,0);
+}
+chips($("#cuisines"),[["all","All cuisines"],["SI","South Indian"],["NI","North Indian"],["MX","Mexican"],["IT","Italian"]],"cu");
+chips($("#meals"),[["all","Breakfast and lunch"],["B","Breakfast"],["L","Lunch"]],"me");
+$("#search").addEventListener("input",e=>{state.q=e.target.value;render();});
+$("#t-rec").onclick=()=>setView("rec");
+$("#t-cal").onclick=()=>setView("cal");
+buildCal();render();
+</script>
+</body>
+</html>
